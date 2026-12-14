@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>~*~ The PROPHECY MACHINE Homepage ~*~</title>
+<meta name="description" content="Predict when your friend will finally hop on. Pick the game, pull the lever: 3 in a row and the prophecy comes true.">
+<meta property="og:title" content="The Prophecy Machine">
+<meta property="og:description" content="Pick the game, pull the lever. 3 in a row and your friend WILL hop on.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B0%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/theme97.css">
+<style>
+.d-target { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; gap: 8px 12px; margin: 0 10px 4px; }
+.d-target-label { grid-column: 1 / -1; text-align: center; font: bold 12px/1 Arial, sans-serif; letter-spacing: 4px; color: #fff6dc; text-shadow: 1px 1px 0 #5a0010; }
+.d-target-btn { padding: 6px; border: 0; border-radius: 10px; cursor: pointer; background: linear-gradient(#fdfdfd, #a9a9a9 45%, #f4f4f4 55%, #7e7e7e);
+  box-shadow: 0 3px 6px rgba(0,0,0,.45), 0 0 0 3px #7a0a1a; position: relative; }
+.d-target-btn::after { content: ""; position: absolute; inset: -9px; border-radius: 14px; border: 4px dotted #ffd700; animation: d-chase 1s steps(2) infinite; pointer-events: none; }
+@keyframes d-chase { 50% { border-color: #fff6dc; } }
+.d-target-btn:hover { filter: brightness(1.1); }
+.d-target-img { width: 230px; height: 107px; background: #111; border-radius: 4px; }
+.d-target-img .target-empty { color: #ffd700; font: bold 15px/1.3 Arial, sans-serif; text-align: center; padding: 10px; box-sizing: border-box; animation: d-cta .8s steps(1) infinite; }
+@keyframes d-cta { 50% { color: #fff; text-shadow: 0 0 8px #ffd700; } }
+.d-dice { width: 46px; height: 46px; border-radius: 50%; font-size: 24px; line-height: 1; padding: 0; cursor: pointer; border: 0;
+  background: radial-gradient(circle at 35% 30%, #fff, #ddd 40%, #8a8a8a); box-shadow: 0 0 0 3px #7a7a7a, 0 4px 6px rgba(0,0,0,.4); }
+.d-dice:active { transform: translateY(2px) rotate(20deg); }
+.diner.win .d-target-btn::after { border-color: #fff200; animation-duration: .25s; }
+.d-target-hint { grid-column: 1 / -1; text-align: center; font: italic 13px Georgia, serif; color: #ffe6e6; }
+.d-lever { top: 330px; }
+@media (max-width: 700px) { .d-target-img { width: 184px; height: 86px; } }
+.s1 { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.s1-left { flex: 1 1 260px; }
+.wanted { position: relative; flex: none; width: 240px; margin: 6px auto; padding: 12px 14px 14px; text-align: center; transform: rotate(2deg);
+  font-family: Rockwell, "Courier New", Courier, serif; color: #3b2306;
+  background: radial-gradient(circle at 20% 15%, rgba(120,70,10,.18), transparent 35%), radial-gradient(circle at 85% 80%, rgba(120,70,10,.22), transparent 40%), #f1dfb3;
+  border: 2px solid #8a5a1c; box-shadow: 4px 6px 0 #000, inset 0 0 30px rgba(120,70,10,.35); }
+.wanted::before { content: ""; position: absolute; top: -7px; left: 50%; margin-left: -7px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #e00 50%, #600); }
+.w-head { font: bold 38px/1 Rockwell, "Courier New", serif; letter-spacing: 6px; }
+.w-sub { font: bold 13px/1.4 "Courier New", monospace; letter-spacing: 3px; border-top: 2px solid #3b2306; border-bottom: 2px solid #3b2306; margin: 4px 0 8px; }
+.w-img { width: 190px; height: 89px; border: 3px solid #3b2306; background: #3b2306; filter: sepia(.35) contrast(1.05); }
+.w-img .target-empty { color: #f1dfb3; font: bold 36px Rockwell, serif; }
+.w-game { font: bold 18px/1.2 Rockwell, "Courier New", serif; margin: 6px 0 2px; text-transform: uppercase; }
+.w-game.is-empty { font-size: 14px; font-style: italic; text-transform: none; }
+.w-sus { font-size: 15px; } .w-sus b { font-size: 17px; }
+.w-reward { font: bold 13px "Courier New", monospace; margin-top: 4px; }
+.w-change { display: inline-block; margin-top: 6px; font: bold 13px Arial, sans-serif; color: #8a0000; }
+.wanted.flash { animation: blink .3s steps(1) 4; }
+.w-stamp { position: absolute; left: 50%; top: 46%; padding: 2px 10px; pointer-events: none; opacity: 0;
+  transform: translate(-50%, -50%) rotate(-14deg) scale(3); border: 5px double #c00; border-radius: 6px; color: #c00;
+  font: 900 28px/1.1 Impact, "Arial Black", sans-serif; letter-spacing: 2px; background: rgba(255,240,240,.35); text-shadow: 0 0 1px #c00; }
+.wanted.caught { animation: w-thud .35s .1s; }
+.wanted.caught .w-stamp { animation: w-stamp .32s cubic-bezier(.2,1.4,.4,1) forwards; }
+@keyframes w-stamp { to { transform: translate(-50%, -50%) rotate(-14deg) scale(1); opacity: .92; } }
+@keyframes w-thud { 40% { transform: rotate(2deg) scale(.96); } }
+</style>
+</head>
+<body data-fx="chrome">
+<div class="page">
+  <h1>~*~ Welcome to the PROPHECY MACHINE ~*~</h1>
+  <div class="sub">The #1 place on the World Wide Web to find out when your friend will <b>finally</b> hop on</div>
+  <marquee scrollamount="6">*** NEW: pick the game YOU want them to hop on!!! *** 3 of that game = the prophecy comes TRUE *** over 150 games *** pull the lever *** for entertainment within the group only, no real money ***</marquee>
+  <div class="center small">[ <a href="#" id="tutBtn">Show tutorial</a> ] [ <a href="#" id="muteBtn" data-on="Sound: ON" data-off="Sound: OFF">Sound</a> ] [ <a href="#guestbook">Prophecy guestbook</a> ] <span class="new">NEW!</span></div>
+  <div class="construction"></div>
+
+  <table class="box"><tr><th>STEP 1 &raquo; Who's the slacker, and what must they play?</th></tr>
+    <tr><td class="s1">
+      <div class="s1-left"><label for="friendName"><b>Friend's name:</b></label><br><input type="text" id="friendName" list="friendList" placeholder="e.g. Tomáš" autocomplete="off" maxlength="40"><datalist id="friendList"></datalist>
+        <p class="small">Then choose the game on the machine's <b>JACKPOT GAME</b> screen below, or hit <b>🎯</b> next to any game in STEP 3.
+        Land 3 of it and the prophecy comes true.</p></div>
+      <div id="poster" class="wanted">
+        <div class="w-head">WANTED</div>
+        <div class="w-sub">TO HOP ON</div>
+        <span class="w-img" data-gf="target-img" data-empty="?"></span>
+        <div class="w-game" data-gf="target-name" data-empty="(no game picked yet)"></div>
+        <div class="w-sus">🎯 Target: <b data-gf="friend-name" data-empty="???"></b></div>
+        <div class="w-reward">REWARD: BRAGGING RIGHTS</div>
+        <a href="#" class="w-change" data-gf="open-gallery">choose / change game</a>
+        <div class="w-stamp">PROPHESIED!</div>
+      </div>
+    </td></tr></table>
+
+  <div class="cab-row">
+    <div class="cab58">
+      <div id="slotMachine" class="slot diner">
+        <div class="d-beacon"></div>
+        <div class="d-head"><span class="d-title">Lucky Prophet</span></div>
+        <div id="targetBox" class="d-target">
+          <div class="d-target-label">&#9670; JACKPOT GAME &#9670;</div>
+          <button type="button" class="d-target-btn" data-gf="open-gallery" title="Choose the game they must hop on"><span class="d-target-img" data-gf="target-img" data-empty="CLICK HERE TO CHOOSE THE GAME"></span></button>
+          <button type="button" class="d-dice" data-gf="random-target" title="Can't decide? Random game">&#127922;</button>
+          <div class="d-target-hint">click the screen to pick the game they must hop on</div>
+        </div>
+        <div class="d-chrome-bar"></div>
+        <div class="d-window"><div id="reels" class="reels"></div><div class="d-line"></div></div>
+        <div class="d-plate">JACKPOT: 3 &times; <span class="plate-target" data-gf="target-img" data-empty="?"></span> = PROPHECY</div>
+        <div class="d-controls"><div class="d-coin" title="Coins not required"></div><button id="spinBtn" class="d-spin" type="button">PLAY</button><div class="d-coin" title="Coins not required"></div></div>
+        <div class="d-tray"></div>
+      </div>
+      <div id="lever" class="lever d-lever" title="Pull me!"><div class="lever-base"></div><div class="lever-rod"></div><div class="lever-knob"></div></div>
+    </div>
+  </div>
+  <div id="result" class="result" aria-live="polite"></div>
+
+  <hr class="rainbow">
+  <table class="box" id="timeBox"><tr><th>STEP 2 &raquo; How long until they hop on?</th></tr>
+    <tr><td><b data-gf="friend-name" data-empty="Your friend"></b> will hop on <b data-gf="target-name" data-empty="(no game picked yet)"></b> within
+      <input type="number" id="timeAmount" min="1" step="1" placeholder="3">
+      <select id="timeUnit"><option value="minutes">minutes</option><option value="hours">hours</option><option value="days" selected>days</option><option value="weeks">weeks</option></select>
+      <span class="small"><i>(your guess, the machine decides)</i></span></td></tr></table>
+
+  <table class="box"><tr><th>STEP 3 &raquo; Games on the reels: tick ☑ the decoys, hit 🎯 to make one the target</th></tr>
+    <tr><td><div id="gamePicker" data-target-pick="1"></div></td></tr></table>
+
+  <hr class="rainbow">
+  <table class="box" id="guestbook"><tr><th>PROPHECY GUESTBOOK <span class="blink">*LIVE*</span></th></tr>
+    <tr><td>
+      <table class="log"><thead><tr><th>When</th><th>Friend</th><th>Game</th><th>Timeframe</th><th>Outcome</th></tr></thead><tbody id="log"></tbody></table>
+      <p class="small">Spins: <b id="statSpins">0</b> &middot; Prophecies: <b id="statWins">0</b> &middot; Games on reels: <b id="statGames">0</b> &middot; Odds: <b id="statOdds">—</b> &middot; <a href="#" id="logClear">clear guestbook</a></p>
+    </td></tr></table>
+
+  <div class="center small">You have visited this page <span class="counter" id="visits">00000</span> times (on this computer)</div>
+  <div class="badges">
+    <div class="badge88" style="background:#000;color:#0f0">BEST VIEWED<br>800 x 600</div>
+    <div class="badge88" style="background:#fff;color:#000080">MADE WITH<br>NOTEPAD</div>
+    <div class="badge88" style="background:#ffd700;color:#000">NO REAL<br>MONEY!!</div>
+    <div class="badge88" style="background:#800080;color:#fff">GAMBLE<br>FRIENDS ring</div>
+  </div>
+</div>
+<script>
+(function(){ var k='gf_visits', n=(+localStorage.getItem(k)||0)+1; try{localStorage.setItem(k,n);}catch(e){} document.getElementById('visits').textContent=String(n).padStart(5,'0'); })();
+window.GF_ASSET_BASE = '';
+</script>
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+  var p = document.getElementById('poster');
+  document.addEventListener('gf:target', function () { p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); });
+  document.addEventListener('gf:spin', function () { p.classList.remove('caught'); });
+  document.addEventListener('gf:result', function (e) { if (e.detail.win) setTimeout(function () { p.classList.add('caught'); }, 300); });
+})();
+</script>
+</body>
+</html>
