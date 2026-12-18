@@ -140,6 +140,8 @@
     lose() { this.tone(392, .22, 'triangle', .14); this.tone(330, .22, 'triangle', .14, .22); this.tone(262, .55, 'triangle', .14, .44, 220); },
     nope() { this.tone(160, .18, 'square', .08); this.tone(120, .25, 'square', .08, .12); }
   };
+  /* phones: a little buzz (Android; iPhones ignore it). Muting sound also mutes this. */
+  const buzz = p => { if (!sfx.muted && navigator.vibrate) { try { navigator.vibrate(p); } catch (e) { /* not allowed */ } } };
 
   /* ------------------------------------------------------------------ *
    *  Particles
@@ -155,6 +157,7 @@
     },
     burst(x, y, n, style) {
       this.ensure();
+      if (innerWidth < 700) n = Math.round(n * .55);   // phones: fewer particles, smoother frames
       for (let i = 0; i < n; i++) {
         const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.25, sp = 380 + Math.random() * 720;
         const kind = style === 'neon' ? 'spark' : style === 'chrome' ? (Math.random() < .55 ? 'confetti' : 'coin') : (Math.random() < .85 ? 'coin' : 'star');
@@ -316,7 +319,7 @@
   let spinning = false;
 
   function bad(input, msg) {
-    sfx.init(); sfx.nope();
+    sfx.init(); sfx.nope(); buzz([30, 40, 30]);
     if (input) { input.classList.remove('gf-bad'); void input.offsetWidth; input.classList.add('gf-bad'); input.focus(); setTimeout(() => input.classList.remove('gf-bad'), 900); }
     showResult('error', 'Hold on.', msg);
   }
@@ -361,7 +364,7 @@
     await wait(160);
     await Promise.all(reels.map((r, i) => wait(i * 70).then(() => spinReel(r, out.targets[i], durs[i], () => {
       r.el.classList.add('stopped');
-      sfx.stop(i);
+      sfx.stop(i); buzz(i === 2 ? 25 : 12);
       machine.classList.remove('thunk'); void machine.offsetWidth; machine.classList.add('thunk');
       if (i === 1 && tease) { machine.classList.add('anticipate'); reels[2].el.classList.add('tease'); sfx.tease(durs[2] - durs[1] - .1); }
     }))));
@@ -385,7 +388,7 @@
       entry.game = out.game; entry.deadline = deadline.getTime();
       machine.classList.add('win', 'shake');
       setTimeout(() => machine.classList.remove('shake'), 600);
-      sfx.win();
+      sfx.win(); buzz([70, 50, 70, 50, 220]);
       const r = reelsEl.getBoundingClientRect(), style = document.body.dataset.fx || 'gold';
       fx.flash(style === 'neon' ? 'radial-gradient(circle, rgba(255,43,214,.55), transparent 70%)' : 'radial-gradient(circle, rgba(255,230,120,.6), transparent 70%)');
       [0, 260, 520, 900].forEach((d, i) => setTimeout(() => fx.burst(r.left + r.width * (i % 2 ? .25 : .75) * (i === 0 ? 2 / 3 : 1), r.top + r.height / 2, i ? 60 : 110, style), d));

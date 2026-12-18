@@ -124,3 +124,36 @@ table.log th, table.log td { border: 1px solid #808080; padding: 2px 6px; } tabl
   .d-plate { letter-spacing: 1px; font-size: 10px; padding: 4px 8px; white-space: nowrap; }
   .d-plate .plate-target { width: 40px; height: 19px; }
 }
+
+/* ===================== phones (all mobile layouts) ===================== */
+@media (max-width: 700px) {
+  :root { --cell-w: calc((100vw - 80px) / 3); --cell-h: calc((100vw - 80px) / 3 / 2.14); --reel-gap: 0px; }
+  body { padding: 6px 0 24px; }
+  .page { border-width: 2px; padding: 6px; overflow-x: clip; }
+  .cab-row { padding-top: 10px; }
+  .diner { padding: 0 8px 12px; border-radius: 130px 130px 18px 18px / 80px 80px 18px 18px; }
+  .d-head { padding: 26px 10px 6px; }
+  .d-coin { width: 34px; height: 26px; }
+  #spinBtn.d-spin { width: 140px; height: 54px; }
+  table.box > tbody > tr > td { padding: 8px 6px; }
+  .gp-game { min-height: 34px; }
+  .gp-target { font-size: 18px; padding: 2px 6px; }
+  #gamePicker { max-height: 60vh; }
+  .log-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.log { font-size: 13px; min-width: 460px; }
+  .result-title { font-size: 18px; } .result-win .result-title { font-size: 22px; }
+}
+/* phones held sideways: make the machine fit one screen (reels + PLAY visible together) */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --cell-w: 150px; --cell-h: 70px; }
+  .cab-row { padding-top: 4px; } .cab58 { padding-top: 6px; }
+  .d-beacon, .d-chrome-bar, .d-tray, .d-coin, .d-target-hint { display: none; }
+  .d-head { padding: 8px 10px 0; } .d-title { font-size: 30px; }
+  .d-target { margin: 4px 10px 8px; gap: 4px 10px; }
+  .d-target-label { font-size: 10px; }
+  .d-target-img { width: 150px; height: 70px; }
+  .d-dice { width: 38px; height: 38px; font-size: 20px; }
+  .d-plate { margin-top: 8px; } .d-controls { margin-top: 8px; }
+  #spinBtn.d-spin { height: 44px; }
+  .d-lever { top: 150px; transform: scale(.8); transform-origin: top right; }
+}

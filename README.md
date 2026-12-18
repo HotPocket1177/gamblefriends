@@ -24,7 +24,8 @@ comes true: your friend *will* hop on that game within your timeframe. Anything 
 - **Tutorial** on your first visit (with a *Skip* button), and a *Show tutorial* button to replay it.
 - **Prophecy log** of every spin, with a deadline for each confirmed prophecy.
 - Sound effects made in code (no audio files) with a mute toggle; **Space** spins, **Enter** in a text box spins.
-- Works on phones.
+- **Phone-friendly**: fits any screen width, touch controls, no zoom-in on text fields, a compact landscape mode where the
+  reels and PLAY fit on one screen, and a short vibration on reel stops and jackpots (Android).
 
 ## How to play
 
